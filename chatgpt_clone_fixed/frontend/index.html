@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ChatGPT-like Agent (Fixed)</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;background:#0f172a;color:#e5e7eb;margin:0;padding:24px}
+    .container{max-width:900px;margin:0 auto}
+    .card{background:#0b1220;padding:16px;border-radius:12px;border:1px solid #1f2937}
+    .row{display:flex;gap:8px;margin-bottom:12px}
+    input,select,button{padding:10px;border-radius:8px;border:1px solid #1f2937;background:#071122;color:#e5e7eb}
+    #chat{height:60vh;overflow:auto;padding:12px;border-radius:8px;background:#071122;border:1px solid #111827;margin-bottom:12px}
+    .msg{margin-bottom:10px}
+    .who{font-size:12px;color:#94a3b8;margin-bottom:4px}
+    .bubble{background:#071122;padding:10px;border-radius:8px;border:1px solid #111827}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>ChatGPT-like Agent (Fixed)</h2>
+    <div class="card">
+      <div class="row">
+        <input id="backendUrl" placeholder="Backend URL (e.g. https://your-backend.onrender.com)" style="flex:1" />
+        <select id="model">
+          <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
+          <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
+          <option value="qwen/qwen3-32b">qwen/qwen3-32b</option>
+        </select>
+      </div>
+      <div id="chat"></div>
+      <div class="row">
+        <input id="input" placeholder="Type a message and press Enter" style="flex:1" />
+        <button id="send">Send</button>
+      </div>
+      <div style="font-size:12px;color:#94a3b8">
+        Tip: Set the backend URL before using (locally use http://127.0.0.1:8000).
+      </div>
+    </div>
+    <p style="color:#94a3b8;font-size:13px">Frontend is separate — deploy backend on Render and set the backend URL here.</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
